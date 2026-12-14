@@ -1,0 +1,937 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dev Softech Solutions Training</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg: #0b1120;
+            --card: #151f33;
+            --text: #ffffff;
+            --muted: #aab6ca;
+            --primary: #38bdf8;
+            --secondary: #8b5cf6;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            transition: 0.3s;
+        }
+
+        body.light {
+            --bg: #f4f7fb;
+            --card: #ffffff;
+            --text: #172033;
+            --muted: #64748b;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* NAVBAR */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--bg);
+            border-bottom: 1px solid #64748b33;
+        }
+
+        nav {
+            min-height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--text);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 25px;
+            background: none;
+            color: var(--text);
+            border: none;
+            cursor: pointer;
+        }
+
+        .theme-btn {
+            border: 1px solid var(--primary);
+            padding: 9px 13px;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        /* HERO */
+
+        .hero {
+            padding: 100px 0;
+            background:
+                radial-gradient(circle at 80% 20%, #6d28d955, transparent 35%),
+                radial-gradient(circle at 10% 80%, #0284c755, transparent 35%);
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .tag {
+            display: inline-block;
+            color: var(--primary);
+            background: #38bdf81c;
+            padding: 10px 16px;
+            border-radius: 30px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 5vw, 62px);
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 24px;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #0284c7, #7c3aed);
+            color: white;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px #0284c755;
+        }
+
+        .code-box {
+            background: #111827;
+            padding: 30px;
+            border-radius: 18px;
+            border: 1px solid #334155;
+            box-shadow: 0 20px 50px #0005;
+        }
+
+        .code-top {
+            display: flex;
+            gap: 7px;
+            margin-bottom: 25px;
+        }
+
+        .dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: #ef4444;
+        }
+
+        .dot:nth-child(2) { background: #eab308; }
+        .dot:nth-child(3) { background: #22c55e; }
+
+        .code-box pre {
+            color: #7dd3fc;
+            line-height: 2;
+            white-space: pre-wrap;
+        }
+
+        /* COMMON SECTION */
+
+        section {
+            padding: 85px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading h2 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        /* ABOUT */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            color: var(--muted);
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        .about-card {
+            padding: 35px;
+            border-radius: 15px;
+            background: var(--card);
+            border: 1px solid #64748b33;
+        }
+
+        .about-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .about-card li {
+            margin: 15px 0;
+            color: var(--muted);
+            list-style: none;
+        }
+
+        /* COURSES */
+
+        .search-box {
+            max-width: 500px;
+            margin: 0 auto 35px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #64748b55;
+            background: var(--card);
+            color: var(--text);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .course-card {
+            background: var(--card);
+            padding: 28px;
+            border-radius: 15px;
+            border: 1px solid #64748b33;
+            transition: 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+        }
+
+        .course-icon {
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .course-card h3 {
+            margin-bottom: 12px;
+        }
+
+        .course-card p {
+            color: var(--muted);
+            line-height: 1.7;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .course-card a {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .no-result {
+            display: none;
+            text-align: center;
+            color: var(--muted);
+            margin-top: 20px;
+        }
+
+        /* PROJECTS */
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .project-card {
+            padding: 30px;
+            border-radius: 15px;
+            background: var(--card);
+            border: 1px solid #64748b33;
+        }
+
+        .project-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .project-card p {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        /* WHY US */
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .why-card {
+            text-align: center;
+            background: var(--card);
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .why-card h3 {
+            margin: 15px 0;
+        }
+
+        .why-card p {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        /* FAQ */
+
+        .faq {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        details {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        details p {
+            color: var(--muted);
+            margin-top: 15px;
+            line-height: 1.7;
+        }
+
+        /* CONTACT */
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 35px;
+        }
+
+        .contact-info, .contact-form {
+            background: var(--card);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #64748b33;
+        }
+
+        .contact-info p {
+            color: var(--muted);
+            margin: 20px 0;
+            line-height: 1.7;
+        }
+
+        .contact-form input,
+        .contact-form select,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            background: var(--bg);
+            color: var(--text);
+            border: 1px solid #64748b55;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 35px 0;
+            text-align: center;
+            border-top: 1px solid #64748b33;
+            color: var(--muted);
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+            .course-grid, .project-grid, .why-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-content, .about-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 650px) {
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                padding: 25px;
+                background: var(--card);
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .course-grid, .project-grid, .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 65px 0;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .section-heading h2 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#home" class="logo">
+                    DEV <span>SOFTECH</span>
+                </a>
+
+                <button class="menu-btn" id="menuBtn">☰</button>
+
+                <div class="nav-links" id="navLinks">
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#courses">Courses</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#contact">Contact</a>
+                    <button class="theme-btn" id="themeBtn">☀ / ☾</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+        <div class="container hero-content">
+
+            <div>
+                <span class="tag">IT Training & Development</span>
+
+                <h1>
+                    Build Your Future With
+                    <span>Technology</span>
+                </h1>
+
+                <p>
+                    Learn programming, web development, database,
+                    artificial intelligence and data analytics
+                    with practical training and real-world projects.
+                </p>
+
+                <a href="#courses" class="btn">Explore Courses →</a>
+                <a href="#contact" class="btn">Join Now</a>
+            </div>
+
+            <div class="code-box">
+                <div class="code-top">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+
+                <pre>
+class FutureDeveloper:
+
+    def __init__(self):
+        self.skills = [
+            "Python",
+            "C# .NET",
+            "SQL Server",
+            "AI & ML"
+        ]
+
+    def learn(self):
+        return "Success Starts Here!"
+
+student = FutureDeveloper()
+print(student.learn())
+                </pre>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+
+    <section id="about">
+        <div class="container about-grid">
+
+            <div class="about-content">
+                <span class="tag">About Our Institute</span>
+                <h2>Learn Skills That Build Your Career</h2>
+
+                <p>
+                    Dev Softech Solutions Training focuses on
+                    practical IT education, programming concepts,
+                    database development and modern technologies.
+                </p>
+
+                <p>
+                    Our learning approach combines concepts,
+                    coding exercises and project-based practice
+                    to help learners develop technical skills.
+                </p>
+
+                <a href="#contact" class="btn">Contact Us</a>
+            </div>
+
+            <div class="about-card">
+                <h3>What You Will Learn</h3>
+
+                <ul>
+                    <li>✓ Programming Fundamentals</li>
+                    <li>✓ Frontend & Backend Development</li>
+                    <li>✓ SQL Server Database</li>
+                    <li>✓ Real-World Project Development</li>
+                    <li>✓ AI, ML & Data Analytics</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- COURSES -->
+
+    <section id="courses">
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="tag">Our Courses</span>
+                <h2>Explore Our Training Programs</h2>
+                <p>Choose your technology and start learning.</p>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="courseSearch"
+                    placeholder="Search course...">
+            </div>
+
+            <div class="course-grid" id="courseGrid">
+
+                <div class="course-card">
+                    <div class="course-icon">🐍</div>
+                    <h3>Python Programming</h3>
+                    <p>Python basics, OOPs, file handling, Django and practical projects.</p>
+                    <a href="#contact">Enquire Now →</a>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-icon">💻</div>
+                    <h3>C# & .NET Development</h3>
+                    <p>C#, ASP.NET MVC, Web API, ADO.NET and SQL Server integration.</p>
+                    <a href="#contact">Enquire Now →</a>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-icon">🌐</div>
+                    <h3>Full Stack Development</h3>
+                    <p>HTML, CSS, JavaScript, frontend and backend development.</p>
+                    <a href="#contact">Enquire Now →</a>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-icon">🗄️</div>
+                    <h3>SQL Server</h3>
+                    <p>Database design, queries, joins, stored procedures and optimization.</p>
+                    <a href="#contact">Enquire Now →</a>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-icon">📊</div>
+                    <h3>Excel & Power BI</h3>
+                    <p>Advanced Excel, data cleaning, Power Query and interactive dashboards.</p>
+                    <a href="#contact">Enquire Now →</a>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-icon">🤖</div>
+                    <h3>AI & Machine Learning</h3>
+                    <p>Artificial Intelligence, Generative AI, ML fundamentals and Python.</p>
+                    <a href="#contact">Enquire Now →</a>
+                </div>
+
+            </div>
+
+            <p class="no-result" id="noResult">No course found.</p>
+
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+
+    <section id="projects">
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="tag">Practical Learning</span>
+                <h2>Real-World Projects</h2>
+                <p>Practice your skills with application development.</p>
+            </div>
+
+            <div class="project-grid">
+
+                <div class="project-card">
+                    <h3>Student Management System</h3>
+                    <p>
+                        Student registration, attendance, fees,
+                        examination and reporting modules.
+                    </p>
+                </div>
+
+                <div class="project-card">
+                    <h3>Multi Vendor E-Commerce</h3>
+                    <p>
+                        Admin, merchant and customer panels,
+                        product management and order processing.
+                    </p>
+                </div>
+
+                <div class="project-card">
+                    <h3>Student Analytics Dashboard</h3>
+                    <p>
+                        Analyze student performance, attendance
+                        and fees using Power BI.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+
+    <section>
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="tag">Why Choose Us</span>
+                <h2>Learn With Practical Approach</h2>
+            </div>
+
+            <div class="why-grid">
+
+                <div class="why-card">
+                    <div class="course-icon">🎯</div>
+                    <h3>Practical Training</h3>
+                    <p>Understand concepts through coding exercises and practical examples.</p>
+                </div>
+
+                <div class="why-card">
+                    <div class="course-icon">🚀</div>
+                    <h3>Project Based Learning</h3>
+                    <p>Build applications to understand real development workflows.</p>
+                </div>
+
+                <div class="why-card">
+                    <div class="course-icon">👨‍💻</div>
+                    <h3>Industry Technologies</h3>
+                    <p>Learn popular programming languages and development tools.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+
+    <section>
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="tag">FAQ</span>
+                <h2>Frequently Asked Questions</h2>
+            </div>
+
+            <div class="faq">
+
+                <details>
+                    <summary>Do you provide practical training?</summary>
+                    <p>Course content can include coding exercises and practical projects.</p>
+                </details>
+
+                <details>
+                    <summary>Can beginners join programming courses?</summary>
+                    <p>Yes. Beginner-level topics can be covered from the fundamentals.</p>
+                </details>
+
+                <details>
+                    <summary>Which technologies are covered?</summary>
+                    <p>Python, C#, .NET, SQL Server, Web Development, AI and Power BI.</p>
+                </details>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+
+    <section id="contact">
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="tag">Get In Touch</span>
+                <h2>Start Your Learning Journey</h2>
+                <p>Send an enquiry about your preferred course.</p>
+            </div>
+
+            <div class="contact-grid">
+
+                <div class="contact-info">
+                    <h2>Contact Information</h2>
+                    <p>📧 Email: Add your official email</p>
+                    <p>📞 Phone: Add your contact number</p>
+                    <p>📍 Location: Add your institute address</p>
+                    <p>We welcome your course and training enquiries.</p>
+                </div>
+
+                <form class="contact-form" id="enquiryForm">
+
+                    <input type="text" id="name"
+                        placeholder="Your Full Name" required>
+
+                    <input type="email" id="email"
+                        placeholder="Your Email Address" required>
+
+                    <input type="tel" id="phone"
+                        placeholder="Mobile Number" required>
+
+                    <select id="course" required>
+                        <option value="">Select Course</option>
+                        <option>Python Programming</option>
+                        <option>C# & .NET</option>
+                        <option>Full Stack Development</option>
+                        <option>SQL Server</option>
+                        <option>Excel & Power BI</option>
+                        <option>AI & Machine Learning</option>
+                    </select>
+
+                    <textarea id="message"
+                        placeholder="Your Message"></textarea>
+
+                    <button type="submit" class="btn">
+                        Submit Enquiry →
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <div class="container">
+            <h3>DEV SOFTECH SOLUTIONS TRAINING</h3>
+            <p>Learn Today. Build Tomorrow.</p>
+            <p>© <span id="year"></span> Dev Softech Solutions Training. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // MOBILE MENU
+
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+        });
+
+        document.querySelectorAll(".nav-links a").forEach(link => {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("active");
+            });
+        });
+
+        // DARK / LIGHT MODE
+
+        const themeBtn = document.getElementById("themeBtn");
+
+        themeBtn.addEventListener("click", function () {
+            document.body.classList.toggle("light");
+        });
+
+        // COURSE LIVE SEARCH
+
+        const searchInput = document.getElementById("courseSearch");
+        const courseCards = document.querySelectorAll(".course-card");
+        const noResult = document.getElementById("noResult");
+
+        searchInput.addEventListener("input", function () {
+
+            const searchValue = searchInput.value.toLowerCase();
+            let visibleCount = 0;
+
+            courseCards.forEach(card => {
+
+                const courseName = card.innerText.toLowerCase();
+
+                if (courseName.includes(searchValue)) {
+                    card.style.display = "block";
+                    visibleCount++;
+                }
+                else {
+                    card.style.display = "none";
+                }
+
+            });
+
+            noResult.style.display =
+                visibleCount === 0 ? "block" : "none";
+
+        });
+
+        // ENQUIRY FORM DEMO
+
+        document.getElementById("enquiryForm")
+            .addEventListener("submit", function (event) {
+
+                event.preventDefault();
+
+                const name = document.getElementById("name").value;
+                const course = document.getElementById("course").value;
+
+                alert(
+                    "Thank you " + name +
+                    "! Your enquiry for " + course +
+                    " has been received in this demo."
+                );
+
+                this.reset();
+
+            });
+
+        // CURRENT YEAR
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+    </script>
+
+</body>
+</html>
